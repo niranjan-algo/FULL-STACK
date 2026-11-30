@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { data, useLocation, useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Login(){
     const navigate=useNavigate();
@@ -12,18 +13,17 @@ function Login(){
          setLogindata({...logindata,[e.target.name]:e.target.value})
 }
 
-    function handleSubmit(e){
+const handleSubmit = async (e) => {
         e.preventDefault();
-     if (
-            logindata.email === registerdata.email &&
-            logindata.password === registerdata.password
-        ) {
-            alert("Login Successful");
-            console.log(logindata);
-            navigate("/dashboard");
-        } else {
-            alert("Invalid username or password");
-        }
+    try{
+      const response = await API.post("/api/user/login", logindata)
+      if(response.data.success === true){
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
+    }
 }
     return(
         <div className="min-h-screen flex items-center justify-center bg-taupe-300 p-4">
