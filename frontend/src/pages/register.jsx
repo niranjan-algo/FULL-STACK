@@ -9,21 +9,22 @@ function Register() {
         resolver: zodResolver(registerschema)
     })
    
-  const onSubmit1 = async (data) => {
-    console.log(data);
-    try{
-    const response = await API.post("/api/user/register",data);
-    if(response.data.success===true){
-      alert("Registration success");
-      navigate("/login",
-        {state: data}
-      );
+ const onSubmit1 = async (data)=>{
+        try{
+            const response = await API.post("/api/user/register",
+                data
+            )
+            if(response.data.success===true){
+                alert("register success");
+                navigate("/")
+            }else{
+                console.log(response.data)
+            }
+        }catch(error){
+            console.log(error.response.data)
+        }
+       
     }
-  }
-  catch(error){
-    console.log(error);
-  }
-}
 return (
         <div className="min-h-screen flex items-center justify-center  bg-slate-100 p-6">
         <form onSubmit={handleSubmit(onSubmit1)} className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-slate-200">
