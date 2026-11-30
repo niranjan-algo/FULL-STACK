@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { data, useLocation, useNavigate } from "react-router-dom";
 
 function Login(){
     const navigate=useNavigate();
     const location=useLocation();
-    const registerdata = location.state?.registerdata;
+    const registerdata = location.state;
  //const[email,setEmail]=useState("")
     //const[pass,setPass]=useState("")
     const [logindata, setLogindata] = useState({email: "",password: ""});
@@ -20,9 +20,7 @@ function Login(){
         ) {
             alert("Login Successful");
             console.log(logindata);
-            navigate("/dashboard", {
-                state : logindata
-            });
+            navigate("/dashboard");
         } else {
             alert("Invalid username or password");
         }
