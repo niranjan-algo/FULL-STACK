@@ -16,7 +16,8 @@ function Register() {
             )
             if(response.data.success===true){
                 alert("register success");
-                navigate("/")
+                navigate("/login",
+                    {state:data})
             }else{
                 console.log(response.data)
             }
@@ -28,7 +29,7 @@ function Register() {
 return (
         <div className="min-h-screen flex items-center justify-center  bg-slate-100 p-6">
         <form onSubmit={handleSubmit(onSubmit1)} className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-slate-200">
-        <h1 className="text-3xl font-bold text-blue-600 text-center mb-8">Register</h1>
+        <h1 className="text-3xl font-bold text-center mb-8">Register</h1>
             <label htmlFor="username" className="block text-gray-700 font-medium mb-1">Name </label>
             <input id="username"placeholder="Enter your name" type="text" {...register("name")} className="w-full border border-blue-300 rounded-2xl p-2 " />
             <p>{errors.name?.message}</p>
@@ -41,9 +42,10 @@ return (
             <label htmlFor="userage"className="block text-gray-700 font-medium mb-1">Age </label>
             <input id="userage" placeholder="Enter your age"  type="number" {...register("age")} className="w-full border border-blue-300 rounded-2xl p-2" />
             <p>{errors.age?.message}</p>
-            <button type="submit" className="text-2xl text-black w-full mt-5 border-gray-300 bg-green-500 rounded-md md-2 ">Submit</button>
+            <button type="submit" className="text-2xl text-black w-full mt-5 border-gray-300 bg-blue-500 rounded-md md-2 ">Submit</button>
         </form>
         </div>
     );
 }
+
 export default Register;
