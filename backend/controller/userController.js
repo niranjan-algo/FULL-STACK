@@ -14,7 +14,6 @@ const registerUser = async(req, res) => {
             //})
             //   }
         const existinguser = await User.findOne({ email })
-
         console.log(existinguser)
         if (existinguser) {
             return res.status(409).json({
