@@ -101,7 +101,6 @@ const loginUser = async(req, res) => {
         })
     } catch (error) {
         next(error)
-
     }
 }
 
