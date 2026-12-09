@@ -13,7 +13,6 @@ const errormiddleware = require("./middleware/errorhandlemiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
 const allowedorigins = [
-    "http://localhost:5173",
     "https://full-stack-five-nu.vercel.app"
 ];
 const
