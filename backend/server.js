@@ -14,7 +14,7 @@ const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
 const allowedorigins = [
     "http://localhost:5173",
-    "full - stack - five - nu.vercel.app "
+    "https://full-stack-five-nu.vercel.app"
 ];
 const
     corsOptions = {
