@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import API from "../components/api";
 import {jwtDecode} from "jwt-decode";
 function Login(){
@@ -60,6 +60,9 @@ const handleSubmit = async (e) => {
         <label htmlFor="Password" className="block text-gray-700 font-medium mb-1">Password </label>
         <input id="Password"placeholder="Enter Password" required type="password" name="password" onChange={handlechange} className="w-full border border-blue-300 rounded-2xl p-2"/>
         <button type="submit" className="text-xl text-black w-full mt-5  text-blue-500 rounded-md md-2 ">Submit</button>
+          <p className="text-center text-sm">New User
+                    <Link to="/" className="text-blue-700 underline">Register</Link>
+           </p>
     </form>
     </div>
     );

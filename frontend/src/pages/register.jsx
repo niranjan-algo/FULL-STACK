@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { registerschema } from "../components/registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -44,6 +44,9 @@ return (
             <input id="userage" placeholder="Enter your age"  type="number" {...register("age")} className="w-full border border-blue-300 rounded-2xl p-2" />
             <p>{errors.age?.message}</p>
             <button type="submit" className="text-2xl text-black w-full mt-5 border-gray-300 bg-green-500 rounded-md md-2 ">Submit</button>
+             <p className="text-center text-sm">Already registered?
+                    <Link to="/login" className="text-blue-700 underline">Login</Link>
+            </p>
         </form>
         </div>
     );

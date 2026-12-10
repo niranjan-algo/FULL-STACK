@@ -26,6 +26,23 @@ const getUserbyId = async(req, res) => {
 }
 
 
+const getTaskAssignees = async(req, res, next) => {
+    try {
+        const users = await User.find({ role: "user" })
+            .select("_id name email")
+            .sort({ name: 1 });
+
+        return res.status(200).json({
+            success: true,
+            data: users
+        });
+
+    } catch (error) {
+        return next(error);
+    }
+};
+
+
 const updateuserprofile = async(req, res, next) => {
     try {
 
@@ -165,4 +182,10 @@ const getProfilePhoto = async(req, res) => {
     }
 };
 
-module.exports = { getUserbyId, updateuserprofile, uploadProfilePhoto, getProfilePhoto };
+module.exports = {
+    getUserbyId,
+    getTaskAssignees,
+    updateuserprofile,
+    uploadProfilePhoto,
+    getProfilePhoto
+};

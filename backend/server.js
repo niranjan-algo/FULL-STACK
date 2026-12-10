@@ -14,9 +14,12 @@ const authRoutes = require("./routes/authRoutes");
 const errormiddleware = require("./middleware/errorhandlemiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
 
+const taskroutes = require("./routes/taskRoutes");
+
 const app = express();
 
 const allowedorigins = [
+    "http://localhost:5173",
     "https://full-stack-five-nu.vercel.app"
 ];
 
@@ -37,6 +40,7 @@ app.use(limiter);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+app.use("/api/tasks", taskroutes);
 
 app.get("/api/get", (req, res) => {
     res.status(200).json({
@@ -48,4 +52,6 @@ app.get("/api/get", (req, res) => {
 app.use(errormiddleware);
 connectDB();
 
-module.exports = app;
+app.listen(5000, () =>
+    console.log("Server is running in 5000")
+)

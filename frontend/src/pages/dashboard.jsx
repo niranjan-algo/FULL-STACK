@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import API from "../components/api";
 
 function Dashboard() {
@@ -21,6 +21,9 @@ function Dashboard() {
     return (
         <>
             <button onClick={checkendpoint}>button</button>
+            <p className="text-center text-sm">
+                <Link to="/tasks" className="text-blue-700 underline text-2xl">task</Link>
+            </p>
         </>
      );
 }
